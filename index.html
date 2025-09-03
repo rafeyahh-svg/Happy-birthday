@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#ff9a9e; --bg2:#fad0c4; --bg3:#fbc2eb; --bg4:#a6c1ee;
+    --ink:#1f1f1f; --white:#fff; --pink:#ff5fa2; --gold:#ffbb33;
+    --btn:#111; --btnText:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    color:var(--ink);
+    background: radial-gradient(1200px 800px at 20% 10%, var(--bg3), transparent 60%),
+                radial-gradient(1000px 800px at 80% 20%, var(--bg4), transparent 60%),
+                linear-gradient(135deg, var(--bg1), var(--bg2));
+    overflow:hidden;
+  }
+  .wrap{
+    position:relative; height:100%; width:100%;
+    display:grid; place-items:center; padding:24px;
+  }
+  h1{
+    margin:16px 0 0; font-size: clamp(36px, 6vw, 72px);
+    line-height:1.05; text-align:center; letter-spacing:.5px;
+    opacity:0; transform:translateY(10px) scale(.98);
+    transition: .7s cubic-bezier(.2,.8,.2,1);
+    text-shadow: 0 6px 18px rgba(0,0,0,.15);
+  }
+  h1.show{opacity:1; transform:translateY(0) scale(1)}
+  .sub{
+    text-align:center; margin-top:8px; opacity:.85;
+  }
+
+  /* Surprise button */
+  .cta{
+    appearance:none; border:none; cursor:pointer;
+    background:var(--btn); color:var(--btnText);
+    font-weight:700; letter-spacing:.5px;
+    padding:16px 24px; border-radius:14px; font-size:18px;
+    box-shadow: 0 10px 24px rgba(0,0,0,.25), inset 0 -2px 0 rgba(255,255,255,.08);
+    transform: translateY(0); transition: transform .1s ease, box-shadow .2s ease;
+  }
+  .cta:active{ transform: translateY(2px); box-shadow:0 6px 16px rgba(0,0,0,.25); }
+
+  /* Celebration stage */
+  .stage{
+    display:none; place-items:center; gap:16px;
+    position:relative; width:100%; max-width:900px;
+    margin:auto;
+  }
+  .stage.show{display:grid;}
+
+  /* Balloons */
+  .balloons{
+    position:absolute; inset:0; pointer-events:none; overflow:hidden;
+  }
+  .balloon{
+    position:absolute; bottom:-120px; width:28px; height:38px; border-radius:50% 50% 45% 45%;
+    background:var(--pink); box-shadow: inset 0 -6px 12px rgba(0,0,0,.12);
+    animation: floatUp linear forwards;
+  }
+  .balloon:after{
+    content:""; position:absolute; left:50%; transform:translateX(-50%);
+    bottom:-24px; width:2px; height:24px; background:rgba(0,0,0,.2);
+  }
+  @keyframes floatUp{
+    from{ transform: translateY(0) scale(1) }
+    to  { transform: translateY(-120vh) scale(1.05) }
+  }
+
+  /* Cake & candles */
+  .cakeWrap{
+    width:min(90vw, 560px);
+    display:grid; place-items:center;
+    user-select:none;
+  }
+  .cakeHint{
+    margin-top:8px; font-size:14px; opacity:.85; text-align:center;
+    animation: nudge 1.5s ease-in-out infinite;
+  }
+  @keyframes nudge{
+    0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-2px) }
+  }
+
+  svg{max-width:100%; height:auto; display:block; filter:drop-shadow(0 12px 24px rgba(0,0,0,.25));}
+
+  .flame{
+    transform-origin: center;
+    animation: flicker .12s infinite alternate ease-in-out;
+  }
+  @keyframes flicker{
+    from{ transform: translateY(0) scaleY(1); opacity:1 }
+    to  { transform: translateY(-0.8px) scaleY(1.05); opacity:.95 }
+  }
+  .smoke{ opacity:0; }
+  .out .flame{ opacity:0; animation:none; }
+  .out .smoke{
+    animation: puff 1.2s ease-out forwards;
+  }
+  @keyframes puff{
+    0%{ opacity:.0; transform:translateY(0) scale(.7) }
+    10%{ opacity:.7 }
+    100%{ opacity:0; transform:translateY(-24px) scale(1.4) }
+  }
+
+  /* Footer note */
+  .made{
+    position:fixed; right:10px; bottom:8px; font-size:12px; opacity:.7;
+  }
+
+  /* Confetti canvas */
+  #confetti{ position:fixed; inset:0; pointer-events:none;}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <button class="cta" id="surpriseBtn">Surprise 🎁</button>
+
+  <div class="stage" id="stage">
+    <h1 id="title">Happy Birthday 🎉</h1>
+    <div class="cakeWrap">
+      <!-- Cute cake SVG with 5 candles -->
+      <svg id="cake" viewBox="0 0 600 420" aria-label="Birthday cake with candles">
+        <!-- plate -->
+        <ellipse cx="300" cy="380" rx="220" ry="24" fill="#ffffffaa"/>
+        <!-- cake base -->
+        <rect x="120" y="190" width="360" height="140" rx="16" fill="#ffd8e1" />
+        <rect x="135" y="170" width="330" height="70" rx="14" fill="#ffe7ef" />
+        <!-- frosting drips -->
+        <path d="M140 210 q20 26 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="#ffb7c8"/>
+        <!-- sprinkles -->
+        <g opacity=".85">
+          <rect x="170" y="190" width="8" height="16" rx="2" fill="#A7E2FF"/>
+          <rect x="210" y="188" width="8" height="16" rx="2" fill="#FFD66B"/>
+          <rect x="250" y="192" width="8" height="16" rx="2" fill="#B5FF9E"/>
+          <rect x="290" y="186" width="8" height="16" rx="2" fill="#FFA3B1"/>
+          <rect x="330" y="190" width="8" height="16" rx="2" fill="#D2B6FF"/>
+          <rect x="370" y="188" width="8" height="16" rx="2" fill="#A7E2FF"/>
+          <rect x="410" y="192" width="8" height="16" rx="2" fill="#FFD66B"/>
+        </g>
+
+        <!-- candles group (easy to toggle flames) -->
+        <g id="candles" transform="translate(0,0)">
+          <!-- Kandles: positions 180, 240, 300, 360, 420 -->
+          <g class="candle" transform="translate(180,100)">
+            <rect x="0" y="60" width="20" height="60" rx="6" fill="#6ec3ff"/>
+            <rect x="7" y="52" width="6" height="8" rx="2" fill="#333"/>
+            <!-- flame + smoke -->
+            <g class="fx">
+              <path class="flame" d="M10,40 C3,52 6,60 10,60 C14,60 17,52 10,40" fill="#ffd166"/>
+              <circle class="smoke" cx="10" cy="36" r="6" fill="#bdbdbd"/>
+            </g>
+          </g>
+          <g class="candle" transform="translate(240,96)">
+            <rect x="0" y="64" width="20" height="56" rx="6" fill="#ffd66b"/>
+            <rect x="7" y="56" width="6" height="8" rx="2" fill="#333"/>
+            <g class="fx">
+              <path class="flame" d="M10,44 C3,56 6,64 10,64 C14,64 17,56 10,44" fill="#ffb703"/>
+              <circle class="smoke" cx="10" cy="40" r="6" fill="#bdbdbd"/>
+            </g>
+          </g>
+          <g class="candle" transform="translate(300,90)">
+            <rect x="0" y="70" width="20" height="50" rx="6" fill="#b5ff9e"/>
+            <rect x="7" y="62" width="6" height="8" rx="2" fill="#333"/>
+            <g class="fx">
+              <path class="flame" d="M10,50 C3,62 6,70 10,70 C14,70 17,62 10,50" fill="#ffd166"/>
+              <circle class="smoke" cx="10" cy="46" r="6" fill="#bdbdbd"/>
+            </g>
+          </g>
+          <g class="candle" transform="translate(360,96)">
+            <rect x="0" y="64" width="20" height="56" rx="6" fill="#ffa3b1"/>
+            <rect x="7" y="56" width="6" height="8" rx="2" fill="#333"/>
+            <g class="fx">
+              <path class="flame" d="M10,44 C3,56 6,64 10,64 C14,64 17,56 10,44" fill="#ffb703"/>
+              <circle class="smoke" cx="10" cy="40" r="6" fill="#bdbdbd"/>
+            </g>
+          </g>
+          <g class="candle" transform="translate(420,100)">
+            <rect x="0" y="60" width="20" height="60" rx="6" fill="#d2b6ff"/>
+            <rect x="7" y="52" width="6" height="8" rx="2" fill="#333"/>
+            <g class="fx">
+              <path class="flame" d="M10,40 C3,52 6,60 10,60 C14,60 17,52 10,40" fill="#ffd166"/>
+              <circle class="smoke" cx="10" cy="36" r="6" fill="#bdbdbd"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+      <div class="cakeHint" id="hint">Swipe across the candles to blow them out 🎂✨</div>
+    </div>
+    <div class="sub">Make a wish! 💫</div>
+    <div class="balloons" id="balloons"></div>
+  </div>
+
+  <canvas id="confetti"></canvas>
+  <div class="made">made with 💖 for you</div>
+</div>
+
+<!-- Confetti library (tiny, safe CDN) -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+  const surpriseBtn = document.getElementById('surpriseBtn');
+  const stage = document.getElementById('stage');
+  const title = document.getElementById('title');
+  const balloonsLayer = document.getElementById('balloons');
+  const cake = document.getElementById('cake');
+  const candlesGroup = document.getElementById('candles');
+  const hint = document.getElementById('hint');
+
+  // Helper: random
+  const R = (min, max) => Math.random() * (max - min) + min;
+
+  // Make a wave of balloons
+  function launchBalloons(count=24){
+    for(let i=0;i<count;i++){
+      const b = document.createElement('div');
+      b.className = 'balloon';
+      const size = R(22, 46);
+      b.style.width = size+'px';
+      b.style.height = (size*1.35)+'px';
+      b.style.left = R(-5, 95)+'%';
+      const hue = Math.floor(R(0,360));
+      b.style.background = `hsl(${hue} 90% 65%)`;
+      b.style.animationDuration = R(8,14)+'s';
+      b.style.animationDelay = R(-4,2)+'s';
+      balloonsLayer.appendChild(b);
+      // Clean up after it floats out
+      setTimeout(()=>b.remove(), 16000);
+    }
+  }
+
+  // Confetti bursts
+  function confettiBurst(particleCount=200, spread=80, originY=0.8){
+    if(typeof confetti !== 'function') return;
+    confetti({
+      particleCount, spread, startVelocity: 38,
+      origin: { y: originY }
+    });
+    // Double-tap for fullness
+    setTimeout(()=>confetti({
+      particleCount: Math.floor(particleCount*0.6),
+      spread: spread+20, startVelocity: 32,
+      origin: { y: originY-0.1 }
+    }), 120);
+  }
+
+  // First reveal
+  surpriseBtn.addEventListener('click', () => {
+    surpriseBtn.style.display = 'none';
+    stage.classList.add('show');
+    // Title entrance
+    setTimeout(()=> title.classList.add('show'), 60);
+    // Party effects
+    launchBalloons(28);
+    confettiBurst(220, 100, 0.9);
+  }, {once:true});
+
+  // Candle blow-out logic (swipe or drag across candles)
+  let swipe = {active:false, startX:0, startY:0, moved:false};
+
+  function inCandleZone(x, y){
+    // Transform page coordinates to SVG viewBox (rough estimate by element box)
+    const box = cake.getBoundingClientRect();
+    const sx = (x - box.left) / box.width * cake.viewBox.baseVal.width;
+    const sy = (y - box.top) / box.height * cake.viewBox.baseVal.height;
+    // Candles sit roughly within this rectangle:
+    return (sx > 160 && sx < 460 && sy > 110 && sy < 190);
+  }
+
+  function blowOut(){
+    // Add .out to each candle’s effect group to hide flames, show smoke
+    candlesGroup.querySelectorAll('.candle .fx').forEach(fx => fx.classList.add('out'));
+    hint.textContent = 'Candles blown out! 🎉';
+    confettiBurst(140, 70, 0.6);
+  }
+
+  // Pointer (mouse) support
+  cake.addEventListener('mousedown', e=>{
+    swipe.active=true; swipe.startX=e.clientX; swipe.startY=e.clientY; swipe.moved=false;
+  });
+  window.addEventListener('mousemove', e=>{
+    if(!swipe.active) return;
+    const dx = Math.abs(e.clientX - swipe.startX);
+    const dy = Math.abs(e.clientY - swipe.startY);
+    if(!swipe.moved && (dx>8 || dy>8)) swipe.moved=true;
+    if(swipe.moved && inCandleZone(e.clientX, e.clientY)) blowOut();
+  });
+  window.addEventListener('mouseup', ()=> swipe.active=false);
+
+  // Touch support
+  cake.addEventListener('touchstart', e=>{
+    const t = e.touches[0];
+    swipe.active=true; swipe.startX=t.clientX; swipe.startY=t.clientY; swipe.moved=false;
+  }, {passive:true});
+  cake.addEventListener('touchmove', e=>{
+    const t = e.touches[0];
+    if(!swipe.active) return;
+    const dx = Math.abs(t.clientX - swipe.startX);
+    const dy = Math.abs(t.clientY - swipe.startY);
+    if(!swipe.moved && (dx>6 || dy>6)) swipe.moved=true;
+    if(swipe.moved && inCandleZone(t.clientX, t.clientY)) {
+      blowOut();
+      swipe.active=false;
+    }
+  }, {passive:true});
+  cake.addEventListener('touchend', ()=> swipe.active=false);
+
+  // Also allow a simple tap on any candle (for accessibility)
+  candlesGroup.querySelectorAll('.candle').forEach(c=>{
+    c.addEventListener('click', blowOut, {once:true});
+    c.addEventListener('touchend', blowOut, {once:true});
+  });
+
+  // Optional: confetti when page is fully loaded on some devices
+  window.addEventListener('load', ()=>{
+    // Pre-warm the confetti canvas to avoid first-lag on mobile
+    setTimeout(()=>{ if(typeof confetti==='function') confetti({particleCount:1, startVelocity:0}); }, 50);
+  });
+</script>
+</body>
+</html>
